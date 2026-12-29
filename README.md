@@ -1,22 +1,22 @@
-# Baterie zařízení
+# Device Battery Tray
 
-Malá aplikace pro oznamovací oblast Windows 10 (verze 2004 a novější) a Windows 11 na x64.
+A Windows tray app that shows the battery levels of connected devices. It runs on 64-bit Windows 10 version 2004 or later and Windows 11.
 
-1. Stáhni a spusť aplikaci. [BaterieZarizeni.exe](https://github.com/SiNsterV/baterie-zarizeni/releases/latest/download/BaterieZarizeni.exe)
-2. Najeď myší na ikonu baterie vedle hodin. Pokud ji Windows schoval, otevři nabídku **^**. Ikonu můžeš z této nabídky přetáhnout na viditelnou část lišty.
-3. Pravým tlačítkem na ikoně otevřeš nabídku **Obnovit** a **Ukončit**.
+1. Download and run the app. [DeviceBatteryTray.exe](https://github.com/SiNsterV/device-battery-tray/releases/latest/download/DeviceBatteryTray.exe)
+2. Hover over the battery icon near the clock. If Windows has hidden the icon, open the tray overflow menu using **^**. Drag the icon onto the taskbar to keep it visible.
+3. Right-click the icon to open the **Refresh** and **Exit** commands.
 
-Přehled se aktualizuje každých 30 sekund. Animace přehledu a ukazatelů baterie respektují nastavení Windows. Aplikace podporuje baterie hlášené Windows u Bluetooth zařízení, standardní službu baterie u Bluetooth LE a kompatibilní zařízení Logitech HID++ přes USB. U DualSense a DualSense Edge se orientační stav zobrazí, když ho ovladač posílá přes USB nebo v rozšířeném Bluetooth hlášení. U připojených zařízení bez dostupného stavu se zobrazí **Bez údaje**.
+The panel refreshes every 30 seconds. Its animations follow the Windows accessibility setting. The app reads battery levels reported by Windows, the standard Bluetooth LE Battery Service, and compatible Logitech HID++ devices connected over USB. If a connected device provides no battery level, the panel shows **Unavailable**.
 
-- **DualSense přes Bluetooth.** Pravým tlačítkem na ikoně vyber **Načíst baterii DualSense přes Bluetooth…**. Rozšířený režim vydrží do vypnutí ovladače a může ovlivnit hry používající DirectInput.
-- **Niceboy Stellar.** Pokud Windows procento neposkytne, aplikace při otevření přehledu nebo ručním obnovení načte orientační stav z řídicího kanálu sluchátek. Při dalším najetí použije naměřenou hodnotu po dobu jedné minuty.
+- **DualSense and DualSense Edge** report approximate levels over USB or in enhanced Bluetooth reports. To enable enhanced Bluetooth reports, right-click the tray icon and select **Read DualSense battery over Bluetooth…**. This mode lasts until the controller is turned off and may affect games that use DirectInput.
+- **Niceboy Stellar** reports an approximate level through the headset control channel when Windows has no reading. The app reads it when you open the panel or select **Refresh** and reuses the result for up to one minute when you hover again.
 
-## Sestavení
+## Build
 
-K sestavení použij .NET SDK 10 nebo novější. Výsledný soubor `dist\BaterieZarizeni.exe` obsahuje běhové prostředí.
+Build with .NET SDK 10 or later. The resulting `dist\DeviceBatteryTray.exe` includes the .NET runtime.
 
 ```powershell
-dotnet publish .\BaterieZarizeni\BaterieZarizeni.csproj -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -o .\dist
+dotnet publish .\DeviceBatteryTray\DeviceBatteryTray.csproj -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -o .\dist
 ```
 
-Popis vstupních zpráv a příkazů pro čtení baterie je ve zdrojovém kódu. [DualSense v Linuxu](https://github.com/torvalds/linux/blob/master/drivers/hid/hid-playstation.c), [režimy DualSense v SDL](https://wiki.libsdl.org/SDL3/SDL_HINT_JOYSTICK_ENHANCED_REPORTS), [Logitech HID++](https://github.com/torvalds/linux/blob/master/drivers/hid/hid-logitech-hidpp.c), [baterie sluchátek v PipeWire](https://github.com/PipeWire/pipewire/blob/master/spa/plugins/bluez5/backend-native.c)
+Battery report references. [Linux DualSense driver](https://github.com/torvalds/linux/blob/master/drivers/hid/hid-playstation.c), [SDL enhanced controller reports](https://wiki.libsdl.org/SDL3/SDL_HINT_JOYSTICK_ENHANCED_REPORTS), [Logitech HID++](https://github.com/torvalds/linux/blob/master/drivers/hid/hid-logitech-hidpp.c), [PipeWire headset battery reporting](https://github.com/PipeWire/pipewire/blob/master/spa/plugins/bluez5/backend-native.c)

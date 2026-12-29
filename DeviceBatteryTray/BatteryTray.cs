@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Drawing.Drawing2D;
 
-namespace BaterieZarizeni;
+namespace DeviceBatteryTray;
 
 internal sealed class BatteryTray : ApplicationContext
 {
@@ -9,7 +9,7 @@ internal sealed class BatteryTray : ApplicationContext
     private readonly System.Windows.Forms.Timer refreshTimer = new() { Interval = 30_000 };
     private readonly System.Windows.Forms.Timer hideTimer = new() { Interval = 120 };
     private readonly ContextMenuStrip menu = new();
-    private readonly ToolStripMenuItem dualSenseMenu = new("Načíst baterii DualSense přes Bluetooth…");
+    private readonly ToolStripMenuItem dualSenseMenu = new("Read DualSense battery over Bluetooth…");
     private readonly Icon icon = CreateBatteryIcon();
     private readonly BatteryPopup popup = new();
     private readonly TrayIcon tray;
@@ -33,10 +33,10 @@ internal sealed class BatteryTray : ApplicationContext
         tray = new TrayIcon(icon);
         tray.ShowRequested += ShowPopup;
         tray.MenuRequested += ShowMenu;
-        menu.Items.Add("Obnovit", null, (_, _) => _ = RefreshAsync(checkHeadphones: true, force: true));
+        menu.Items.Add("Refresh", null, (_, _) => _ = RefreshAsync(checkHeadphones: true, force: true));
         dualSenseMenu.Click += (_, _) => _ = EnableDualSenseAsync();
         menu.Items.Add(dualSenseMenu);
-        menu.Items.Add("Ukončit", null, (_, _) => ExitThread());
+        menu.Items.Add("Exit", null, (_, _) => ExitThread());
         menu.Closed += (_, _) => tray.ReturnFocus();
         refreshTimer.Tick += (_, _) => _ = RefreshAsync();
         hideTimer.Tick += (_, _) => CheckPointer();
@@ -124,12 +124,20 @@ internal sealed class BatteryTray : ApplicationContext
 
     private async Task EnableDualSenseAsync()
     {
-        const string title = "Baterie DualSense";
-        const string message = "Zapnout rozšířená hlášení pro připojené ovladače DualSense přes Bluetooth? "
-            + "Některé hry používající DirectInput mohou přestat ovladač přijímat. "
-            + "Základní režim se vrátí po vypnutí a zapnutí ovladače.";
-        if (MessageBox.Show(message, title, MessageBoxButtons.OKCancel, MessageBoxIcon.Information,
-                MessageBoxDefaultButton.Button2) != DialogResult.OK)
+        const string title = "DualSense Battery";
+        var enable = new TaskDialogButton("Enable");
+        var cancel = new TaskDialogButton("Cancel");
+        var confirmation = new TaskDialogPage
+        {
+            Caption = title,
+            Heading = "Enable enhanced Bluetooth reports?",
+            Text = "Some games that use DirectInput may stop recognizing the controller. "
+                + "Turning the controller off and back on restores its standard reporting mode.",
+            Buttons = { enable, cancel },
+            DefaultButton = cancel,
+            AllowCancel = true,
+        };
+        if (TaskDialog.ShowDialog(confirmation) != enable)
             return;
 
         var cancellation = lifetime.Token;
@@ -142,7 +150,7 @@ internal sealed class BatteryTray : ApplicationContext
 
             if (!enabled)
             {
-                MessageBox.Show("Připojený ovladač přes Bluetooth se nepodařilo přepnout.", title);
+                MessageBox.Show("Could not enable enhanced Bluetooth reports on a connected DualSense controller.", title);
                 return;
             }
 
@@ -156,7 +164,7 @@ internal sealed class BatteryTray : ApplicationContext
         {
             Debug.WriteLine(exception);
             if (!cancellation.IsCancellationRequested)
-                MessageBox.Show("Stav baterie se nepodařilo načíst.", title);
+                MessageBox.Show("Could not read the controller's battery level.", title);
         }
         finally
         {
@@ -189,9 +197,9 @@ internal sealed class BatteryTray : ApplicationContext
 
     private void UpdatePopup()
     {
-        var message = !loaded ? "Zjišťuji stav baterií…"
-            : failed ? "Stav baterií se nepodařilo načíst."
-            : "Žádné připojené zařízení s údajem o baterii.";
+        var message = !loaded ? "Checking battery levels…"
+            : failed ? "Could not read battery levels."
+            : "No supported devices connected.";
         popup.ShowReadings(devices, message, iconBounds, anchor);
     }
 

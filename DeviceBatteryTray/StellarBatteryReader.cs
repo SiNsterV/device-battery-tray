@@ -6,7 +6,7 @@ using Windows.Devices.Enumeration;
 using Windows.Networking.Sockets;
 using Windows.Storage.Streams;
 
-namespace BaterieZarizeni;
+namespace DeviceBatteryTray;
 
 internal static class StellarBatteryReader
 {

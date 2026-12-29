@@ -4,13 +4,13 @@ using Windows.Devices.Bluetooth.GenericAttributeProfile;
 using Windows.Devices.Enumeration;
 using Windows.Storage.Streams;
 
-namespace BaterieZarizeni;
+namespace DeviceBatteryTray;
 
 internal sealed record DeviceBattery(string Id, string Name, int? Percent = null, string? Status = null, bool Estimated = false)
 {
     public string Value => Percent is { } percent
-        ? $"{percent} %"
-        : Status ?? "Bez údaje";
+        ? $"{percent}%"
+        : Status ?? "Unavailable";
 }
 
 internal static class BatteryReader
@@ -52,7 +52,7 @@ internal static class BatteryReader
 
         var classic = radios.Where(node => node.IsConnected)
             .Select(node => new DeviceBattery(ContainerId(node.Container, node.Id),
-                node.Name ?? "Zařízení Bluetooth", node.BatteryPercent ?? cached[node.Container].FirstOrDefault()));
+                node.Name ?? "Bluetooth device", node.BatteryPercent ?? cached[node.Container].FirstOrDefault()));
 
         var bluetoothLe = await ReadSafelyAsync(async () =>
         {
@@ -80,7 +80,7 @@ internal static class BatteryReader
                     percent = await ReadGattPercentAsync(device.Id, timeout.Token);
 
                 return new DeviceBattery(ContainerId(container, device.Id),
-                    string.IsNullOrWhiteSpace(device.Name) ? "Zařízení Bluetooth LE" : device.Name, percent);
+                    string.IsNullOrWhiteSpace(device.Name) ? "Bluetooth LE device" : device.Name, percent);
             }));
         });
 

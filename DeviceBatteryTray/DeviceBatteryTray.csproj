@@ -7,7 +7,8 @@
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <AssemblyTitle>Baterie zařízení</AssemblyTitle>
-    <Product>Baterie zařízení</Product>
+    <AssemblyTitle>Device Battery Tray</AssemblyTitle>
+    <Product>Device Battery Tray</Product>
+    <Version>1.1.0</Version>
   </PropertyGroup>
 </Project>

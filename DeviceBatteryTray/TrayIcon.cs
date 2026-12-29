@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace BaterieZarizeni;
+namespace DeviceBatteryTray;
 
 internal sealed class TrayIcon : NativeWindow, IDisposable
 {
@@ -18,7 +18,7 @@ internal sealed class TrayIcon : NativeWindow, IDisposable
     public TrayIcon(Icon icon)
     {
         this.icon = icon;
-        CreateHandle(new CreateParams { Caption = "Baterie zařízení" });
+        CreateHandle(new CreateParams { Caption = "Device Battery Tray" });
         Register();
     }
 
@@ -28,7 +28,7 @@ internal sealed class TrayIcon : NativeWindow, IDisposable
         data.Flags = MessageFlag | IconFlag | TipFlag;
         data.Callback = CallbackMessage;
         data.Icon = icon.Handle;
-        data.Tip = "Baterie zařízení";
+        data.Tip = "Device Battery Tray";
         if (!ShellNotifyIcon(Add, ref data))
             return;
 

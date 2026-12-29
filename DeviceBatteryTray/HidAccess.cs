@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
 
-namespace BaterieZarizeni;
+namespace DeviceBatteryTray;
 
 internal static class HidAccess
 {

@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 using Microsoft.Win32;
 using Windows.UI.ViewManagement;
 
-namespace BaterieZarizeni;
+namespace DeviceBatteryTray;
 
 internal sealed class BatteryPopup : Form
 {
@@ -35,7 +35,7 @@ internal sealed class BatteryPopup : Form
 
     public BatteryPopup()
     {
-        Text = "Baterie zařízení";
+        Text = "Device Battery Tray";
         FormBorderStyle = FormBorderStyle.None;
         StartPosition = FormStartPosition.Manual;
         AutoScaleMode = AutoScaleMode.None;

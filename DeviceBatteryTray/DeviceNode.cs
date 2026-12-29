@@ -2,7 +2,7 @@ using System.Buffers.Binary;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace BaterieZarizeni;
+namespace DeviceBatteryTray;
 
 internal readonly record struct DeviceNode(string Id, uint Handle)
 {

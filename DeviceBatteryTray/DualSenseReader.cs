@@ -1,7 +1,7 @@
 using Windows.Devices.Enumeration;
 using Windows.Devices.HumanInterfaceDevice;
 
-namespace BaterieZarizeni;
+namespace DeviceBatteryTray;
 
 internal static class DualSenseReader
 {

@@ -2,7 +2,7 @@ using System.Text;
 using Windows.Devices.Enumeration;
 using Windows.Devices.HumanInterfaceDevice;
 
-namespace BaterieZarizeni;
+namespace DeviceBatteryTray;
 
 internal static class LogitechReader
 {
@@ -49,10 +49,10 @@ internal static class LogitechReader
                     else
                         status = battery[5] switch
                         {
-                            1 => "Kritická",
-                            2 => "Nízká",
-                            4 => "Dobrá",
-                            8 => "Plná",
+                            1 => "Critical",
+                            2 => "Low",
+                            4 => "Good",
+                            8 => "Full",
                             _ => null,
                         };
                 }
@@ -68,7 +68,7 @@ internal static class LogitechReader
                 continue;
 
             var id = BatteryReader.ContainerId(BatteryReader.ReadContainer(device), device.Id);
-            var name = await ReadNameAsync(address) ?? (address == 0xFF ? "Logitech" : $"Logitech · zařízení {address}");
+            var name = await ReadNameAsync(address) ?? (address == 0xFF ? "Logitech" : $"Logitech device {address}");
             readings.Add(new DeviceBattery($"{id}/{address}", name, percent, status));
         }
 
